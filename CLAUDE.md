@@ -2,7 +2,7 @@
 
 The free plugin: author boxes, FAQs, page data and (next) `/llms.txt`. Slug and text domain `aeo-essentials`. WordPress 7.0+, PHP 8.1+. This repo is public: never commit client names, private plans, secrets or paths from someone's computer.
 
-Branches: `main` is released, production-ready code only. `develop` is work in progress. Branch from `develop` and merge back there.
+Branches: until the first release, `main` holds work in progress. After it, `main` is production-ready code only. Branch from `main`.
 
 Maintainers check this repo out as `testbed/plugins/aeo-essentials/` inside a private orchestrator repo, which holds the design (`docs/phase-1/`), tests (`tests/`) and tools (`tools/`).
 
