@@ -55,7 +55,6 @@ final class SettingsPage {
 				'choices' => array(
 					'auto'   => __( 'Show after the content', 'aeo-essentials' ),
 					'manual' => __( 'Only where I place them', 'aeo-essentials' ),
-					'none'   => __( 'Do not display', 'aeo-essentials' ),
 				),
 			),
 			'entity'        => array(
@@ -95,6 +94,10 @@ final class SettingsPage {
 		if ( Owner::THEIRS === $owner['mode'] ) {
 			/* translators: %s: plugin name. */
 			return sprintf( __( 'Page data is left to %s. AEO Essentials adds only FAQ data, to avoid duplicates.', 'aeo-essentials' ), '' !== $owner['name'] ? $owner['name'] : __( 'another plugin or the theme', 'aeo-essentials' ) );
+		} // if
+		if ( '' !== $owner['name'] ) {
+			/* translators: %s: plugin name. */
+			return sprintf( __( '%s describes only the home page, so AEO Essentials supplies the page data everywhere else.', 'aeo-essentials' ), $owner['name'] );
 		} // if
 		return __( 'No other plugin was found supplying page data, so AEO Essentials supplies it.', 'aeo-essentials' );
 	} // ownerText()

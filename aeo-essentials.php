@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       AEO Essentials
  * Description:       Author bios, FAQs, structured data and llms.txt from facts you enter once.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Update URI:        false
@@ -18,7 +18,7 @@ namespace phx\AeoEssentials;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.3.0';
+const VERSION = '0.3.1';
 
 spl_autoload_register(
 	static function ( string $class_name ): void {

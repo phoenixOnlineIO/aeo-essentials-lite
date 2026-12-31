@@ -24,7 +24,7 @@ final class Owner {
 	 * @return array{mode:string,name:string}
 	 */
 	public static function find(): array {
-		$found = array_filter( array( self::yoast(), self::rankMath(), self::aioseo(), self::others() ) );
+		$found = array_filter( array( self::yoast(), self::rankMath(), self::aioseo(), self::seopress(), self::others() ) );
 		$modes = array_column( $found, 'mode' );
 		$mode  = self::OURS;
 		if ( in_array( self::THEIRS, $modes, true ) ) {
@@ -87,6 +87,18 @@ final class Owner {
 	} // aioseo()
 
 	/**
+	 * SEOPress. The free build describes only the home page, so other pages are ours.
+	 *
+	 * @return array{mode:string,name:string}|null
+	 */
+	private static function seopress(): ?array {
+		if ( ! defined( 'SEOPRESS_VERSION' ) ) {
+			return null;
+		} // if
+		return self::found( 'SEOPress', defined( 'SEOPRESS_PRO_VERSION' ) || is_front_page() ? self::THEIRS : self::OURS );
+	} // seopress()
+
+	/**
 	 * Plugins we stand down beside.
 	 *
 	 * SiteSEO's free build and SEO SIMPLE PACK are absent because they describe no pages.
@@ -95,7 +107,6 @@ final class Owner {
 	 */
 	private static function others(): ?array {
 		$known = array(
-			'SEOPRESS_VERSION'          => 'SEOPress',
 			'SURERANK_VERSION'          => 'SureRank',
 			'THE_SEO_FRAMEWORK_VERSION' => 'The SEO Framework',
 			'SASWP_VERSION'             => 'Schema & Structured Data',

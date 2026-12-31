@@ -134,7 +134,7 @@
 
 	const NAMES = {
 		author_box: { show: __( 'Show after the content', 'aeo-essentials' ), hide: __( 'Do not add automatically', 'aeo-essentials' ) },
-		faq_placement: { auto: __( 'Show after the content', 'aeo-essentials' ), manual: __( 'Only where I place them', 'aeo-essentials' ), none: __( 'Do not display', 'aeo-essentials' ) },
+		faq_placement: { auto: __( 'Show after the content', 'aeo-essentials' ), manual: __( 'Only where I place them', 'aeo-essentials' ) },
 		author_data: { include: __( 'Include if readers can see it', 'aeo-essentials' ), omit: __( 'Leave out', 'aeo-essentials' ) },
 		entity: { none: __( 'Just a page', 'aeo-essentials' ), BlogPosting: __( 'Blog post', 'aeo-essentials' ), Article: __( 'Article', 'aeo-essentials' ), NewsArticle: __( 'News article', 'aeo-essentials' ), TechArticle: __( 'Technical article', 'aeo-essentials' ), Report: __( 'Report', 'aeo-essentials' ), CreativeWork: __( 'Other written or creative work', 'aeo-essentials' ), other: __( 'Something else, such as a product or event', 'aeo-essentials' ) },
 		page_type: { WebPage: __( 'Ordinary page', 'aeo-essentials' ), AboutPage: __( 'About page', 'aeo-essentials' ), ContactPage: __( 'Contact page', 'aeo-essentials' ) },
@@ -226,9 +226,7 @@
 			const placement = item.faq_placement || config.defaults.faq_placement.value;
 			const placed = /<!-- wp:phx-aeo-essentials\/faqs |\[phx_aeo_essentials_faqs[\s\]]/.test( content );
 			let status = __( 'Not confirmed: FAQs appear only if a template places them.', 'aeo-essentials' );
-			if ( placement === 'none' ) {
-				status = __( 'FAQs are not displayed on this item.', 'aeo-essentials' );
-			} else if ( placed ) {
+			if ( placed ) {
 				status = __( 'FAQs are placed in this content.', 'aeo-essentials' );
 			} else if ( placement === 'auto' ) {
 				status = __( 'FAQs appear automatically after the content.', 'aeo-essentials' );

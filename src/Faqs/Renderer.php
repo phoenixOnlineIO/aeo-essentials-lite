@@ -26,7 +26,7 @@ final class Renderer {
 	 * @return string
 	 */
 	public static function render( ?WP_Post $post ): string {
-		if ( ! $post instanceof WP_Post || ! Settings::isOn( 'faqs' ) || ! Visibility::canShow( $post ) || 'none' === Settings::forItem( 'faq_placement', $post ) ) {
+		if ( ! $post instanceof WP_Post || ! Settings::isOn( 'faqs' ) || ! Visibility::canShow( $post ) ) {
 			return '';
 		} // if
 		$rows = Store::complete( $post->ID );

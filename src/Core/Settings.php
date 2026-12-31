@@ -24,7 +24,7 @@ final class Settings {
 	 */
 	public const CHOICES = array(
 		'author_box'    => array( 'show', 'hide' ),
-		'faq_placement' => array( 'auto', 'manual', 'none' ),
+		'faq_placement' => array( 'auto', 'manual' ),
 		'author_data'   => array( 'include', 'omit' ),
 		'entity'        => array( 'none', 'BlogPosting', 'Article', 'NewsArticle', 'TechArticle', 'Report', 'CreativeWork', 'other' ),
 		'page_type'     => array( 'WebPage', 'AboutPage', 'ContactPage' ),
