@@ -64,7 +64,7 @@ final class Module {
 	 * @param array<string,string>|string $atts Attributes. WordPress passes an empty string when there are none.
 	 * @return string
 	 */
-	public static function shortcode( array|string $atts ): string {
+	public static function shortcode( mixed $atts = array() ): string {
 		return Box::render( CurrentItem::find( is_array( $atts ) ? absint( $atts['id'] ?? 0 ) : 0 ) );
 	} // shortcode()
 

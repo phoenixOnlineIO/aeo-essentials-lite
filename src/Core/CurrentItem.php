@@ -32,13 +32,19 @@ final class CurrentItem {
 	public static function start(): void {
 		add_action(
 			'loop_start',
-			static function ( WP_Query $query ): void {
+			static function ( mixed $query = null ): void {
+				if ( ! $query instanceof WP_Query ) {
+					return;
+				} // if
 				self::$loops[ spl_object_id( $query ) ] = array_map( 'intval', wp_list_pluck( array_filter( (array) $query->posts, 'is_object' ), 'ID' ) );
 			}
 		);
 		add_action(
 			'loop_end',
-			static function ( WP_Query $query ): void {
+			static function ( mixed $query = null ): void {
+				if ( ! $query instanceof WP_Query ) {
+					return;
+				} // if
 				unset( self::$loops[ spl_object_id( $query ) ] );
 			}
 		);

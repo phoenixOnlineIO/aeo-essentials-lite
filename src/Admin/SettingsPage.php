@@ -10,6 +10,7 @@ namespace phx\AeoEssentials\Admin;
 use phx\AeoEssentials\Core\Settings;
 use phx\AeoEssentials\Core\Text;
 use phx\AeoEssentials\Core\Types;
+use phx\AeoEssentials\Graph\Owner;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -57,8 +58,46 @@ final class SettingsPage {
 					'none'   => __( 'Do not display', 'aeo-essentials' ),
 				),
 			),
+			'entity'        => array(
+				'label'   => __( 'What each item is', 'aeo-essentials' ),
+				'choices' => array(
+					'none'         => __( 'Just a page', 'aeo-essentials' ),
+					'BlogPosting'  => __( 'Blog post', 'aeo-essentials' ),
+					'Article'      => __( 'Article', 'aeo-essentials' ),
+					'NewsArticle'  => __( 'News article', 'aeo-essentials' ),
+					'TechArticle'  => __( 'Technical article', 'aeo-essentials' ),
+					'Report'       => __( 'Report', 'aeo-essentials' ),
+					'CreativeWork' => __( 'Other written or creative work', 'aeo-essentials' ),
+					'other'        => __( 'Something else, such as a product or event', 'aeo-essentials' ),
+				),
+			),
+			'author_data'   => array(
+				'label'   => __( 'Author in page data', 'aeo-essentials' ),
+				'choices' => array(
+					'include' => __( 'Include if readers can see it', 'aeo-essentials' ),
+					'omit'    => __( 'Leave out', 'aeo-essentials' ),
+				),
+			),
 		);
 	} // labels()
+
+	/**
+	 * Say who supplies the page data on this site.
+	 *
+	 * @return string
+	 */
+	private static function ownerText(): string {
+		$owner = Owner::find();
+		if ( Owner::ADAPT === $owner['mode'] ) {
+			/* translators: %s: plugin name. */
+			return sprintf( __( '%s supplies the page data on this site. AEO Essentials only fills in author details it leaves out.', 'aeo-essentials' ), $owner['name'] );
+		} // if
+		if ( Owner::THEIRS === $owner['mode'] ) {
+			/* translators: %s: plugin name. */
+			return sprintf( __( 'Page data is left to %s. AEO Essentials adds only FAQ data, to avoid duplicates.', 'aeo-essentials' ), '' !== $owner['name'] ? $owner['name'] : __( 'another plugin or the theme', 'aeo-essentials' ) );
+		} // if
+		return __( 'No other plugin was found supplying page data, so AEO Essentials supplies it.', 'aeo-essentials' );
+	} // ownerText()
 
 	/**
 	 * Print the screen.
@@ -86,15 +125,18 @@ final class SettingsPage {
 				<?php
 				$switch( 'modules[authors]', Settings::isOn( 'authors' ), __( 'Author profiles and author box', 'aeo-essentials' ) );
 				$switch( 'modules[faqs]', Settings::isOn( 'faqs' ), __( 'FAQs, with matching structured data', 'aeo-essentials' ) );
+				$switch( 'modules[graph]', Settings::isOn( 'graph' ), __( 'Page data: tell search engines and AI services what each page is and who wrote it', 'aeo-essentials' ) );
 				?>
+				<p class="description"><?php echo esc_html( self::ownerText() ); ?></p>
 				<p class="description"><?php esc_html_e( 'Google no longer shows FAQ rich results. FAQs still help readers, and other services may read the data.', 'aeo-essentials' ); ?></p>
 				<h2><?php esc_html_e( 'Where they appear', 'aeo-essentials' ); ?></h2>
 				<p><?php esc_html_e( 'You can change this for a single item in its editor.', 'aeo-essentials' ); ?></p>
-				<table class="widefat striped" style="max-width:60em">
+				<table class="widefat striped" style="max-width:90em">
 					<thead><tr><th scope="col"><?php esc_html_e( 'Content type', 'aeo-essentials' ); ?></th>
 					<?php foreach ( $labels as $label ) : ?>
 						<th scope="col"><?php echo esc_html( $label['label'] ); ?></th>
 					<?php endforeach; ?>
+					<th scope="col"><?php esc_html_e( 'Theme shows the author', 'aeo-essentials' ); ?></th>
 					</tr></thead><tbody>
 					<?php
 					foreach ( Types::eligible() as $type ) :
@@ -108,9 +150,11 @@ final class SettingsPage {
 							<?php endforeach; ?>
 							</select></td>
 						<?php endforeach; ?>
+						<td><input type="checkbox" name="<?php echo esc_attr( "types[$type][byline]" ); ?>" value="1" aria-label="<?php echo esc_attr( $type_label . ': ' . __( 'Theme shows the author', 'aeo-essentials' ) ); ?>" <?php checked( Settings::hasByline( $type ) ); ?>></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody></table>
+				<p class="description"><?php esc_html_e( 'Tick “Theme shows the author” only if you can see the author’s name on those pages. Author details go into the page data only when readers can see an author too.', 'aeo-essentials' ); ?></p>
 				<h2><?php esc_html_e( 'FAQ heading', 'aeo-essentials' ); ?></h2>
 				<p><label for="phx-aeo-heading"><?php esc_html_e( 'Heading above the questions', 'aeo-essentials' ); ?></label><br>
 				<input type="text" id="phx-aeo-heading" name="faq_heading" class="regular-text" value="<?php echo esc_attr( is_string( $all['faq_heading'] ?? null ) ? $all['faq_heading'] : '' ); ?>" placeholder="<?php esc_attr_e( 'Frequently asked questions', 'aeo-essentials' ); ?>"></p>
@@ -140,15 +184,18 @@ final class SettingsPage {
 		$modules = array(
 			'authors' => isset( $_POST['modules']['authors'] ),
 			'faqs'    => isset( $_POST['modules']['faqs'] ),
+			'graph'   => isset( $_POST['modules']['graph'] ),
 		) + $modules;
 		foreach ( Types::eligible() as $type ) {
 			foreach ( array_keys( Settings::CHOICES ) as $key ) {
-				$value = Settings::valid( $key, isset( $_POST['types'][ $type ][ $key ] ) ? sanitize_key( $_POST['types'][ $type ][ $key ] ) : null );
+				$value = Settings::valid( $key, isset( $_POST['types'][ $type ][ $key ] ) ? sanitize_text_field( wp_unslash( $_POST['types'][ $type ][ $key ] ) ) : null );
 				if ( null !== $value ) {
 					$types[ $type ]         = is_array( $types[ $type ] ?? null ) ? $types[ $type ] : array();
 					$types[ $type ][ $key ] = $value;
 				} // if
 			} // foreach
+			$types[ $type ]           = is_array( $types[ $type ] ?? null ) ? $types[ $type ] : array();
+			$types[ $type ]['byline'] = isset( $_POST['types'][ $type ]['byline'] );
 		} // foreach
 		$all['modules']     = $modules;
 		$all['types']       = $types;

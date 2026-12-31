@@ -76,13 +76,14 @@ final class Store {
 	 * Its preview filter returns the list itself, and the metadata reader then takes only the
 	 * first entry of any list a filter returns. Wrapping the list once keeps it whole.
 	 *
-	 * @param mixed  $value   Null, unless another filter supplied a value.
-	 * @param int    $post_id Item ID.
-	 * @param string $key     Meta key.
-	 * @param bool   $single  Whether one value was asked for.
+	 * @param mixed $value   Null, unless another filter supplied a value.
+	 * @param mixed $post_id Item ID. Unused.
+	 * @param mixed $key     Meta key. Other plugins may pass null.
+	 * @param mixed $single  Whether one value was asked for.
 	 * @return mixed
 	 */
-	public static function keepPreviewRows( mixed $value, int $post_id, string $key, bool $single ): mixed {
+	public static function keepPreviewRows( mixed $value, mixed $post_id = 0, mixed $key = '', mixed $single = false ): mixed {
+		unset( $post_id );
 		if ( self::KEY !== $key || ! $single || ! is_array( $value ) ) {
 			return $value;
 		} // if

@@ -10,6 +10,7 @@ namespace phx\AeoEssentials\Faqs;
 use phx\AeoEssentials\Core\Encoder;
 use phx\AeoEssentials\Core\Text;
 use phx\AeoEssentials\Core\Visibility;
+use phx\AeoEssentials\Graph\Module as Graph;
 use WP_Post;
 
 defined( 'ABSPATH' ) || exit;
@@ -22,7 +23,7 @@ final class Markup {
 	/**
 	 * Blocks from other plugins that output their own FAQ data.
 	 */
-	private const OTHER_BLOCKS = array( 'yoast/faq-block', 'rank-math/faq-block' );
+	private const OTHER_BLOCKS = array( 'yoast/faq-block', 'rank-math/faq-block', 'wpseopress/faq-block' );
 
 	/**
 	 * The script for these rows, or nothing where it does not belong.
@@ -49,13 +50,16 @@ final class Markup {
 				),
 			);
 		} // foreach
-		return Encoder::script(
-			array(
-				'@type'      => 'FAQPage',
-				'@id'        => get_permalink( $post ) . '#phx-faq',
-				'mainEntity' => $questions,
-			)
+		$node    = array(
+			'@type'      => 'FAQPage',
+			'@id'        => get_permalink( $post ) . '#phx-faq',
+			'mainEntity' => $questions,
 		);
+		$page_id = Graph::pageId( $post );
+		if ( '' !== $page_id ) {
+			$node['isPartOf'] = array( '@id' => $page_id );
+		} // if
+		return Encoder::script( $node );
 	} // forRows()
 
 	/**

@@ -33,6 +33,7 @@ final class Box {
 		if ( array() === $authors ) {
 			return '';
 		} // if
+		Byline::noteBox( $post->ID );
 		wp_enqueue_style( 'phx-aeo-essentials' );
 		$label = _n( 'About the author', 'About the authors', count( $authors ), 'aeo-essentials' );
 		$html  = sprintf( '<aside class="phx-aeo-author" %s aria-label="%s">', self::marker( $post->ID ), Text::escape( $label ) );

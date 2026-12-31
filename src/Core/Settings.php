@@ -25,12 +25,18 @@ final class Settings {
 	public const CHOICES = array(
 		'author_box'    => array( 'show', 'hide' ),
 		'faq_placement' => array( 'auto', 'manual', 'none' ),
+		'author_data'   => array( 'include', 'omit' ),
+		'entity'        => array( 'none', 'BlogPosting', 'Article', 'NewsArticle', 'TechArticle', 'Report', 'CreativeWork', 'other' ),
+		'page_type'     => array( 'WebPage', 'AboutPage', 'ContactPage' ),
 	);
 
 	/**
 	 * Built-in defaults for one type.
 	 */
-	private const TYPE_DEFAULTS = array( 'page' => array( 'author_box' => 'hide' ) );
+	private const TYPE_DEFAULTS = array(
+		'page' => array( 'author_box' => 'hide' ),
+		'post' => array( 'entity' => 'BlogPosting' ),
+	);
 
 	/**
 	 * All stored settings, including fields from newer versions.
@@ -45,13 +51,24 @@ final class Settings {
 	/**
 	 * Whether a module is on. Every module is off until setup.
 	 *
-	 * @param string $module Module name: authors or faqs.
+	 * @param string $module Module name: authors, faqs or graph.
 	 * @return bool
 	 */
 	public static function isOn( string $module ): bool {
 		$modules = self::all()['modules'] ?? null;
 		return is_array( $modules ) && true === ( $modules[ $module ] ?? false );
 	} // isOn()
+
+	/**
+	 * Whether an administrator confirmed that the theme shows this type's author.
+	 *
+	 * @param string $type Post type name.
+	 * @return bool
+	 */
+	public static function hasByline( string $type ): bool {
+		$types = self::all()['types'] ?? null;
+		return is_array( $types ) && true === ( $types[ $type ]['byline'] ?? false );
+	} // hasByline()
 
 	/**
 	 * Heading printed above the FAQs.

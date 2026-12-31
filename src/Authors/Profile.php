@@ -79,10 +79,13 @@ final class Profile {
 	/**
 	 * Print the profile fields.
 	 *
-	 * @param WP_User $user User being edited.
+	 * @param mixed $user User being edited.
 	 * @return void
 	 */
-	public static function fields( WP_User $user ): void {
+	public static function fields( mixed $user = null ): void {
+		if ( ! $user instanceof WP_User ) {
+			return;
+		} // if
 		$data   = self::get( $user->ID );
 		$name   = static fn( string $field ): string => 'phx_aeo_essentials_author[' . $field . ']';
 		$images = current_user_can( 'upload_files' );
@@ -146,11 +149,12 @@ final class Profile {
 	/**
 	 * Save the profile fields.
 	 *
-	 * @param int $user_id User being saved.
+	 * @param mixed $user_id User being saved.
 	 * @return void
 	 */
-	public static function save( int $user_id ): void {
-		$nonce = isset( $_POST['phx_aeo_essentials_author_nonce'] ) ? sanitize_key( $_POST['phx_aeo_essentials_author_nonce'] ) : '';
+	public static function save( mixed $user_id = 0 ): void {
+		$user_id = is_scalar( $user_id ) ? absint( $user_id ) : 0;
+		$nonce   = isset( $_POST['phx_aeo_essentials_author_nonce'] ) ? sanitize_key( $_POST['phx_aeo_essentials_author_nonce'] ) : '';
 		if ( 1 > (int) wp_verify_nonce( $nonce, 'phx_aeo_essentials_author_' . $user_id ) || ! current_user_can( 'edit_user', $user_id ) ) {
 			return;
 		} // if

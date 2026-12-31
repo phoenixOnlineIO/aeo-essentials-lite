@@ -63,6 +63,16 @@ final class Resolver {
 	} // filtered()
 
 	/**
+	 * Public record of one user, for their own page.
+	 *
+	 * @param int $user_id User ID.
+	 * @return array{source:string,name:string,bio:string,job:string,url:string,image:int,links:string[]}|null
+	 */
+	public static function forUser( int $user_id ): ?array {
+		return self::clean( self::user( $user_id ) );
+	} // forUser()
+
+	/**
 	 * User IDs and guest records for an item.
 	 *
 	 * @param WP_Post $post Item.

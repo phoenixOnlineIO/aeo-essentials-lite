@@ -135,6 +135,9 @@
 	const NAMES = {
 		author_box: { show: __( 'Show after the content', 'aeo-essentials' ), hide: __( 'Do not add automatically', 'aeo-essentials' ) },
 		faq_placement: { auto: __( 'Show after the content', 'aeo-essentials' ), manual: __( 'Only where I place them', 'aeo-essentials' ), none: __( 'Do not display', 'aeo-essentials' ) },
+		author_data: { include: __( 'Include if readers can see it', 'aeo-essentials' ), omit: __( 'Leave out', 'aeo-essentials' ) },
+		entity: { none: __( 'Just a page', 'aeo-essentials' ), BlogPosting: __( 'Blog post', 'aeo-essentials' ), Article: __( 'Article', 'aeo-essentials' ), NewsArticle: __( 'News article', 'aeo-essentials' ), TechArticle: __( 'Technical article', 'aeo-essentials' ), Report: __( 'Report', 'aeo-essentials' ), CreativeWork: __( 'Other written or creative work', 'aeo-essentials' ), other: __( 'Something else, such as a product or event', 'aeo-essentials' ) },
+		page_type: { WebPage: __( 'Ordinary page', 'aeo-essentials' ), AboutPage: __( 'About page', 'aeo-essentials' ), ContactPage: __( 'Contact page', 'aeo-essentials' ) },
 	};
 	function Choice( { name, label, item, onChange } ) {
 		const base = config.defaults[ name ];
@@ -182,6 +185,12 @@
 				el( 'h3', null, __( 'Author', 'aeo-essentials' ) ),
 				el( Choice, { name: 'author_box', label: __( 'Author box', 'aeo-essentials' ), item, onChange: setItem } ),
 				config.pickAuthor && el( 'div', { style: { marginTop: '16px' } }, el( AuthorChoice, { item, onChange: setItem } ) )
+			),
+			config.graph && el( Fragment, null,
+				el( 'h3', null, __( 'Page data', 'aeo-essentials' ) ),
+				config.isPage && el( Choice, { name: 'page_type', label: __( 'Kind of page', 'aeo-essentials' ), item, onChange: setItem } ),
+				el( Choice, { name: 'entity', label: __( 'What this item is', 'aeo-essentials' ), item, onChange: setItem } ),
+				el( Choice, { name: 'author_data', label: __( 'Author in page data', 'aeo-essentials' ), item, onChange: setItem } )
 			)
 		);
 	}

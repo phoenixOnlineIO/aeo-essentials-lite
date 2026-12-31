@@ -62,6 +62,8 @@ final class Editor {
 			'itemKey'    => Settings::ITEM_KEY,
 			'authors'    => Settings::isOn( 'authors' ),
 			'faqs'       => Settings::isOn( 'faqs' ),
+			'graph'      => Settings::isOn( 'graph' ),
+			'isPage'     => 'page' === $type,
 			'panel'      => $is_block && '' !== $type && self::usesPanel( $type ),
 			'defaults'   => $defaults,
 			'pickAuthor' => null !== $object && current_user_can( $object->cap->edit_others_posts ),
@@ -82,13 +84,13 @@ final class Editor {
 	/**
 	 * Add the box where there is no panel.
 	 *
-	 * @param string $type Post type name.
-	 * @param mixed  $post Item.
+	 * @param mixed $type Post type name.
+	 * @param mixed $post Item.
 	 * @return void
 	 */
-	public static function box( string $type, mixed $post ): void {
+	public static function box( mixed $type = '', mixed $post = null ): void {
 		$screen = get_current_screen();
-		if ( ! $post instanceof WP_Post || ! Types::isEligible( $type ) || ( null !== $screen && $screen->is_block_editor() && self::usesPanel( $type ) ) ) {
+		if ( ! is_string( $type ) || ! $post instanceof WP_Post || ! Types::isEligible( $type ) || ( null !== $screen && $screen->is_block_editor() && self::usesPanel( $type ) ) ) {
 			return;
 		} // if
 		add_meta_box( 'phx-aeo-essentials', __( 'AEO Essentials', 'aeo-essentials' ), array( self::class, 'fields' ), $type, 'normal', 'high' );
@@ -115,11 +117,16 @@ final class Editor {
 	/**
 	 * Save the box.
 	 *
-	 * @param int     $post_id Item ID.
-	 * @param WP_Post $post    Item.
+	 * @param mixed $post_id Item ID.
+	 * @param mixed $post    Item. Other plugins may leave it out.
 	 * @return void
 	 */
-	public static function save( int $post_id, WP_Post $post ): void {
+	public static function save( mixed $post_id = 0, mixed $post = null ): void {
+		$post_id = is_scalar( $post_id ) ? absint( $post_id ) : 0;
+		$post    = $post_id > 0 && ! $post instanceof WP_Post ? get_post( $post_id ) : $post;
+		if ( ! $post instanceof WP_Post || $post_id !== $post->ID ) {
+			return;
+		} // if
 		$nonce = isset( $_POST['phx_aeo_essentials_item_nonce'] ) ? sanitize_key( $_POST['phx_aeo_essentials_item_nonce'] ) : '';
 		if ( 1 > (int) wp_verify_nonce( $nonce, 'phx_aeo_essentials_item_' . $post_id ) || ! Types::isEligible( $post->post_type ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;

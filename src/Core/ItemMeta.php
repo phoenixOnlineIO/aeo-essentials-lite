@@ -62,14 +62,15 @@ final class ItemMeta {
 	/**
 	 * Meta permission: the person can edit the item.
 	 *
-	 * @param bool   $allowed Default answer.
-	 * @param string $key     Meta key.
-	 * @param int    $post_id Item ID.
+	 * @param mixed $allowed Default answer.
+	 * @param mixed $key     Meta key.
+	 * @param mixed $post_id Item ID.
 	 * @return bool
 	 */
-	public static function mayEdit( bool $allowed, string $key, int $post_id ): bool {
+	public static function mayEdit( mixed $allowed, mixed $key = '', mixed $post_id = 0 ): bool {
 		unset( $allowed, $key );
-		return current_user_can( 'edit_post', $post_id );
+		$post_id = is_scalar( $post_id ) ? absint( $post_id ) : 0;
+		return $post_id > 0 && current_user_can( 'edit_post', $post_id );
 	} // mayEdit()
 
 	/**
@@ -77,14 +78,15 @@ final class ItemMeta {
 	 *
 	 * Core applies the same limit to its own author field.
 	 *
-	 * @param mixed  $check   Null to continue with the normal save.
-	 * @param int    $post_id Item ID.
-	 * @param string $key     Meta key.
-	 * @param mixed  $value   Cleaned value.
+	 * @param mixed $check   Null to continue with the normal save.
+	 * @param mixed $post_id Item ID.
+	 * @param mixed $key     Meta key.
+	 * @param mixed $value   Cleaned value.
 	 * @return mixed
 	 */
-	public static function guardAuthors( mixed $check, int $post_id, string $key, mixed $value ): mixed {
-		if ( null !== $check || Settings::ITEM_KEY !== $key || ! is_user_logged_in() ) {
+	public static function guardAuthors( mixed $check, mixed $post_id = 0, mixed $key = '', mixed $value = null ): mixed {
+		$post_id = is_scalar( $post_id ) ? absint( $post_id ) : 0;
+		if ( null !== $check || Settings::ITEM_KEY !== $key || 0 === $post_id || ! is_user_logged_in() ) {
 			return $check;
 		} // if
 		$type = get_post_type_object( (string) get_post_type( $post_id ) );

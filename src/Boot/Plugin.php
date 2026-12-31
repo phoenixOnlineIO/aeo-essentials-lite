@@ -14,6 +14,7 @@ use phx\AeoEssentials\Core\CurrentItem;
 use phx\AeoEssentials\Core\ItemMeta;
 use phx\AeoEssentials\Core\Settings;
 use phx\AeoEssentials\Faqs\Module as Faqs;
+use phx\AeoEssentials\Graph\Module as Graph;
 use const phx\AeoEssentials\VERSION;
 
 defined( 'ABSPATH' ) || exit;
@@ -50,7 +51,8 @@ final class Plugin {
 
 		$authors = Settings::isOn( 'authors' );
 		$faqs    = Settings::isOn( 'faqs' );
-		if ( $authors || $faqs ) {
+		$graph   = Settings::isOn( 'graph' );
+		if ( $authors || $faqs || $graph ) {
 			CurrentItem::start();
 			ItemMeta::start();
 			add_action( 'init', array( self::class, 'assets' ) );
@@ -61,6 +63,9 @@ final class Plugin {
 		} // if
 		if ( $faqs ) {
 			Faqs::start();
+		} // if
+		if ( $graph ) {
+			Graph::start();
 		} // if
 		if ( is_admin() ) {
 			add_action( 'admin_init', array( Settings::class, 'ensure' ) );
