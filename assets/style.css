@@ -1,0 +1,13 @@
+.phx-aeo-faqs{margin-block:2em}
+.phx-aeo-faqs__item{margin-block:1.25em}
+.phx-aeo-faqs__question{margin-block:0 .35em}
+.phx-aeo-faqs__answer>:first-child{margin-top:0}
+.phx-aeo-faqs__answer>:last-child{margin-bottom:0}
+.phx-aeo-author{margin-block:2em;padding-block:1.25em;border-block:1px solid}
+.phx-aeo-author__person{display:flex;gap:1em;align-items:flex-start}
+.phx-aeo-author__person+.phx-aeo-author__person{margin-top:1.25em}
+.phx-aeo-author__photo{flex:none;width:72px;height:72px;object-fit:cover;border-radius:50%}
+.phx-aeo-author__text>p{margin:0 0 .35em}
+.phx-aeo-author__name{font-weight:700}
+.phx-aeo-author__links{display:flex;flex-wrap:wrap;gap:.25em 1em;margin:0;padding:0;list-style:none}
+.phx-aeo-author .screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
