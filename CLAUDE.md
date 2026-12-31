@@ -4,7 +4,7 @@ The free plugin: author boxes, FAQs, page data and (next) `/llms.txt`. Slug and 
 
 Branches: `main` is released, production-ready code only. `develop` is work in progress. Branch from `develop` and merge back there.
 
-Maintainers check this repo out as `lite/` inside a private orchestrator repo, which holds the design (`../docs/phase-1/`), tests (`../tests/`) and tools (`../tools/`).
+Maintainers check this repo out as `testbed/plugins/aeo-essentials/` inside a private orchestrator repo, which holds the design (`docs/phase-1/`), tests (`tests/`) and tools (`tools/`).
 
 - Namespace `phx\AeoEssentials`, one class per file in `src/`. Prefix hooks, options and shortcodes `phx_aeo_essentials_`, meta `_phx_aeo_essentials_`, blocks and assets `phx-aeo-essentials`.
 - camelCase methods, strict comparisons, docblocks, closing-brace comments. Modules start only when switched on.

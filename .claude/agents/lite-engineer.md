@@ -1,6 +1,6 @@
 ---
 name: lite-engineer
-description: "Builds the free AEO Essentials WordPress plugin in lite/: authors, FAQs, page data, llms.txt, settings and editor screens."
+description: "Builds the free AEO Essentials WordPress plugin (Lite): authors, FAQs, page data, llms.txt, settings and editor screens."
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 ---
